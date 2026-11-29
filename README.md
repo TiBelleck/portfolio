@@ -9,7 +9,7 @@ Abra `index.html` direto no navegador, ou acesse via GitHub Pages.
 
 ## Conteúdo
 
-- **Hero** — headline, badge "aberto a oportunidades", CTAs (projetos / GitHub / contato)
+- **Hero** — headline, badge "disponível para projetos freelance", CTAs (projetos / GitHub / contato)
 - **Sobre** — trajetória real: loja de informática (hardware/impressoras) → autodidata →
   automação e agentes de IA
 - **Skills** — agrupadas por automação/IA, linguagens, ferramentas e base técnica (hardware)
