@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Validador de CNPJ (com letras), CPF e chave de NF-e — grátis</title>
+<meta name="description" content="Confira na hora se um CNPJ (inclusive o novo formato com letras), um CPF ou uma chave de acesso de NF-e é válido. Roda no seu navegador: nada é enviado nem salvo.">
+<meta property="og:title" content="Validador de CNPJ com letras, CPF e chave de NF-e">
+<meta property="og:description" content="Grátis, sem cadastro e sem enviar nada para servidor. Explica por que o documento é válido ou não.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tibelleck.github.io/portfolio/validador/">
+<meta property="og:image" content="https://tibelleck.github.io/portfolio/validador/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0c0e'/%3E%3Ctext x='16' y='22' font-family='Inter,Arial,sans-serif' font-size='17' font-weight='700' fill='%2334d399' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0b0c0e; --bg-soft: #101215; --card: #121417; --line: #22262b; --line-soft: #1a1d21;
+    --fg: #e7e9ec; --fg-mid: #a2a8b0; --fg-dim: #6e757e;
+    --accent: #34d399; --accent-soft: rgba(52,211,153,.12); --accent-line: rgba(52,211,153,.28);
+    --bad: #f87171; --bad-soft: rgba(248,113,113,.10); --bad-line: rgba(248,113,113,.30);
+    --amber: #e0a960;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: var(--sans); background: var(--bg); color: var(--fg); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 1.5rem; }
+
+  .nav { border-bottom: 1px solid var(--line-soft); }
+  .nav .wrap { height: 56px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { font-weight: 600; color: var(--fg); }
+  .brand i { color: var(--accent); font-style: normal; }
+  .nav-links { display: flex; gap: 1.25rem; font-size: .85rem; }
+  .nav-links a { color: var(--fg-mid); }
+
+  header { padding: 3.5rem 0 1.75rem; }
+  .kicker { font-family: var(--mono); font-size: .78rem; color: var(--accent); margin-bottom: .8rem; }
+  h1 { font-size: clamp(1.7rem, 4.5vw, 2.35rem); line-height: 1.15; letter-spacing: -.03em; font-weight: 700; }
+  .lead { color: var(--fg-mid); margin-top: .9rem; font-size: 1.02rem; max-width: 600px; }
+  .badges { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; }
+  .badge { font-size: .78rem; color: var(--fg-mid); border: 1px solid var(--line); border-radius: 999px; padding: .2rem .7rem; }
+  .badge b { color: var(--accent); font-weight: 600; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem; }
+  label { display: block; font-size: .85rem; color: var(--fg-mid); margin-bottom: .5rem; }
+  .row { display: flex; gap: .6rem; }
+  input[type=text], textarea {
+    width: 100%; background: var(--bg-soft); color: var(--fg); border: 1px solid var(--line);
+    border-radius: 10px; padding: .85rem 1rem; font-family: var(--mono); font-size: 1rem; outline: none;
+  }
+  input[type=text]:focus, textarea:focus { border-color: var(--accent-line); box-shadow: 0 0 0 3px var(--accent-soft); }
+  textarea { min-height: 150px; font-size: .9rem; resize: vertical; }
+  button {
+    font-family: var(--sans); font-size: .9rem; font-weight: 600; cursor: pointer;
+    background: var(--accent); color: #062018; border: none; border-radius: 10px; padding: .85rem 1.2rem; white-space: nowrap;
+  }
+  button.ghost { background: transparent; color: var(--fg-mid); border: 1px solid var(--line); font-weight: 500; padding: .4rem .75rem; font-size: .8rem; border-radius: 8px; }
+  button.ghost:hover { color: var(--fg); border-color: var(--fg-dim); }
+  .examples { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .9rem; align-items: center; }
+  .examples span { font-size: .8rem; color: var(--fg-dim); margin-right: .2rem; }
+
+  #result { margin-top: 1.1rem; }
+  .res { border-radius: 12px; padding: 1.1rem 1.2rem; border: 1px solid; }
+  .res.ok { background: var(--accent-soft); border-color: var(--accent-line); }
+  .res.bad { background: var(--bad-soft); border-color: var(--bad-line); }
+  .res.info { background: var(--bg-soft); border-color: var(--line); color: var(--fg-mid); }
+  .res-title { font-weight: 700; font-size: 1.05rem; display: flex; align-items: center; gap: .5rem; }
+  .res.ok .res-title { color: var(--accent); }
+  .res.bad .res-title { color: var(--bad); }
+  .res-value { font-family: var(--mono); font-size: 1.05rem; margin-top: .35rem; word-break: break-all; }
+  .res-why { color: var(--fg-mid); margin-top: .5rem; font-size: .92rem; }
+  dl { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; margin-top: .9rem; font-size: .9rem; }
+  dt { color: var(--fg-dim); }
+  dd { font-family: var(--mono); word-break: break-all; }
+
+  h2 { font-size: 1.15rem; margin: 2.6rem 0 .4rem; letter-spacing: -.02em; }
+  .sub { color: var(--fg-mid); font-size: .9rem; margin-bottom: .9rem; }
+  table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: .85rem; }
+  th, td { text-align: left; padding: .5rem .55rem; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  th { color: var(--fg-dim); font-weight: 500; }
+  td.v { font-family: var(--mono); word-break: break-all; }
+  .pill { font-size: .75rem; font-weight: 600; border-radius: 999px; padding: .1rem .55rem; white-space: nowrap; }
+  .pill.ok { color: var(--accent); background: var(--accent-soft); }
+  .pill.bad { color: var(--bad); background: var(--bad-soft); }
+  .batch-bar { display: flex; justify-content: space-between; align-items: center; margin-top: .8rem; gap: .6rem; flex-wrap: wrap; }
+  .batch-sum { font-size: .85rem; color: var(--fg-mid); }
+
+  .faq p { color: var(--fg-mid); font-size: .92rem; margin-bottom: .9rem; }
+  .faq b { color: var(--fg); }
+  footer { border-top: 1px solid var(--line-soft); margin-top: 3.5rem; padding: 1.6rem 0 2.5rem; color: var(--fg-dim); font-size: .85rem; }
+  footer .wrap > p + p { margin-top: .4rem; }
+  .sr { position: absolute; left: -9999px; }
+  @media (max-width: 560px) { .row { flex-direction: column; } .nav-links a.hide-sm { display: none; } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="../">TiBelleck<i>.</i></a>
+    <div class="nav-links">
+      <a href="../" class="hide-sm">Portfólio</a>
+      <a href="https://github.com/TiBelleck/ai-document-extractor" target="_blank" rel="noopener">Código</a>
+      <a href="https://www.linkedin.com/in/tibelleck" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header>
+    <p class="kicker">// ferramenta grátis</p>
+    <h1>Validador de CNPJ (com letras), CPF e chave de NF&#8209;e</h1>
+    <p class="lead">Cole o número e veja na hora se ele é válido e, se não for, onde está o erro. Já aceita o novo CNPJ alfanumérico.</p>
+    <div class="badges">
+      <span class="badge"><b>●</b> roda no seu navegador</span>
+      <span class="badge">nada é enviado nem salvo</span>
+      <span class="badge">sem cadastro</span>
+    </div>
+  </header>
+
+  <section class="card" aria-labelledby="single-label">
+    <label id="single-label" for="single">CNPJ, CPF ou chave de acesso da NF-e</label>
+    <form class="row" id="single-form" autocomplete="off">
+      <input type="text" id="single" inputmode="text" spellcheck="false" placeholder="Ex.: 12.ABC.345/01DE-35">
+      <button type="submit">Validar</button>
+    </form>
+    <div class="examples">
+      <span>Testar com um exemplo fictício:</span>
+      <button class="ghost" type="button" data-ex="cnpj-alfa">CNPJ com letras</button>
+      <button class="ghost" type="button" data-ex="cnpj">CNPJ numérico</button>
+      <button class="ghost" type="button" data-ex="cpf">CPF</button>
+      <button class="ghost" type="button" data-ex="nfe">Chave NF-e</button>
+      <button class="ghost" type="button" data-ex="bad">Com erro</button>
+    </div>
+    <div id="result" aria-live="polite"></div>
+  </section>
+
+  <h2>Validar em lote</h2>
+  <p class="sub">Cole uma lista, um número por linha (até 2.000 linhas). Dá para colar direto de uma coluna do Excel.</p>
+  <section class="card">
+    <label for="batch" class="sr">Lista de documentos</label>
+    <textarea id="batch" spellcheck="false" placeholder="11.222.333/0001-81&#10;123.456.789-09&#10;..."></textarea>
+    <div class="batch-bar">
+      <span class="batch-sum" id="batch-sum"></span>
+      <div style="display:flex;gap:.5rem">
+        <button class="ghost" type="button" id="batch-copy" hidden>Copiar resultado (CSV)</button>
+        <button type="button" id="batch-run">Validar lista</button>
+      </div>
+    </div>
+    <div id="batch-out"></div>
+  </section>
+
+  <h2>Perguntas frequentes</h2>
+  <div class="faq">
+    <p><b>O que é o CNPJ com letras?</b> A Receita Federal passou a emitir CNPJs alfanuméricos: as 12 primeiras posições podem ter letras e números, e os 2 dígitos finais continuam numéricos. Os CNPJs antigos continuam valendo. O cálculo dos dígitos verificadores usa o valor de cada caractere na tabela ASCII menos 48, então "0" a "9" valem 0 a 9 e "A" a "Z" valem 17 a 42.</p>
+    <p><b>"Válido" quer dizer que a empresa ou a nota existem?</b> Não. A ferramenta confere o formato e os dígitos verificadores, que é o que pega erro de digitação e número inventado. Ela não consulta a Receita nem a SEFAZ.</p>
+    <p><b>Meus dados vão para algum lugar?</b> Não. Todo o cálculo acontece no seu navegador. Não há servidor, banco de dados nem rastreamento.</p>
+    <p><b>E a chave de NF-e com CNPJ alfanumérico?</b> Esta versão valida chaves numéricas de 44 dígitos. O suporte a chaves com letras no CNPJ do emitente entra numa próxima versão.</p>
+    <p><b>De onde vem a regra?</b> É a mesma validação usada no meu <a href="https://github.com/TiBelleck/ai-document-extractor" target="_blank" rel="noopener">extrator de notas fiscais com IA</a>, coberta por testes automatizados. O código é aberto.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Feito por <a href="https://www.linkedin.com/in/tibelleck" target="_blank" rel="noopener">Tiago Rodrigues</a> — automação com IA para atendimento e documentos.</p>
+    <p><a href="../">Portfólio</a> · <a href="https://github.com/TiBelleck" target="_blank" rel="noopener">GitHub</a> · Ferramenta de conferência; não substitui consulta oficial.</p>
+  </div>
+</footer>
+
+<script type="module">
+import { normalizeTaxId, validateCNPJ, validateCPF, validateNFeKey } from './validators.mjs';
+
+const UF = { '11':'RO','12':'AC','13':'AM','14':'RR','15':'PA','16':'AP','17':'TO','21':'MA','22':'PI','23':'CE','24':'RN','25':'PB','26':'PE','27':'AL','28':'SE','29':'BA','31':'MG','32':'ES','33':'RJ','35':'SP','41':'PR','42':'SC','43':'RS','50':'MS','51':'MT','52':'GO','53':'DF' };
+const MODELO = { '55':'NF-e (nota fiscal eletrônica)', '65':'NFC-e (nota de consumidor)', '57':'CT-e (conhecimento de transporte)', '58':'MDF-e (manifesto)' };
+const TP_EMIS = { '1':'normal', '2':'contingência FS-IA', '4':'contingência EPEC', '5':'contingência FS-DA', '6':'contingência SVC-AN', '7':'contingência SVC-RS', '9':'contingência off-line NFC-e' };
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtCNPJ = v => v.replace(/^(.{2})(.{3})(.{3})(.{4})(.{2})$/, '$1.$2.$3/$4-$5');
+const fmtCPF = v => v.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, '$1.$2.$3-$4');
+const fmtKey = v => v.replace(/(.{4})/g, '$1 ').trim();
+
+function friendly(reason) {
+  if (!reason) return '';
+  return reason.charAt(0).toUpperCase() + reason.slice(1) + '.';
+}
+
+function detect(raw) {
+  const v = normalizeTaxId(raw);
+  if (!v) return { type: null, v };
+  if (v.length === 11) return { type: 'cpf', v };
+  if (v.length === 14) return { type: 'cnpj', v };
+  if (v.length === 44) return { type: 'nfe', v };
+  return { type: 'unknown', v };
+}
+
+function check(raw) {
+  const { type, v } = detect(raw);
+  if (type === 'cpf') { const r = validateCPF(v); return { type: 'CPF', r, shown: r.valid ? fmtCPF(v) : v }; }
+  if (type === 'cnpj') { const r = validateCNPJ(v); return { type: 'CNPJ', r, shown: r.valid ? fmtCNPJ(v) : v }; }
+  if (type === 'nfe') { const r = validateNFeKey(v); return { type: 'Chave NF-e', r, shown: fmtKey(v) }; }
+  if (type === 'unknown') {
+    return { type: '—', r: { valid: false, reason: `tem ${v.length} caracteres; CPF tem 11, CNPJ tem 14 e chave de NF-e tem 44` }, shown: v };
+  }
+  return null;
+}
+
+function keyDetails(v) {
+  const cnpj = v.slice(6, 20);
+  const cnpjOk = validateCNPJ(cnpj).valid;
+  const rows = [
+    ['Estado (UF)', `${v.slice(0,2)} · ${UF[v.slice(0,2)] || 'código desconhecido'}`],
+    ['Emissão (ano/mês)', `${v.slice(4,6)}/20${v.slice(2,4)}`],
+    ['CNPJ do emitente', `${fmtCNPJ(cnpj)} ${cnpjOk ? '✓' : '✗ dígitos não conferem'}`],
+    ['Modelo', `${v.slice(20,22)} · ${MODELO[v.slice(20,22)] || 'outro'}`],
+    ['Série', String(Number(v.slice(22,25)))],
+    ['Número da nota', String(Number(v.slice(25,34)))],
+    ['Tipo de emissão', `${v[34]} · ${TP_EMIS[v[34]] || 'desconhecido'}`],
+    ['Dígito verificador', v[43]],
+  ];
+  return '<dl>' + rows.map(([k, val]) => `<dt>${esc(k)}</dt><dd>${esc(val)}</dd>`).join('') + '</dl>';
+}
+
+const out = document.getElementById('result');
+function showSingle(raw) {
+  const res = check(raw);
+  if (!res) { out.innerHTML = '<div class="res info">Digite ou cole um CNPJ, CPF ou chave de NF-e.</div>'; return; }
+  const { type, r, shown } = res;
+  if (r.valid) {
+    let extra = '';
+    if (type === 'CNPJ') extra = `<p class="res-why">${r.alphanumeric ? 'Formato novo, <b>alfanumérico</b> (com letras).' : 'Formato numérico tradicional.'} Os dois dígitos verificadores conferem.</p>`;
+    if (type === 'CPF') extra = '<p class="res-why">Os dois dígitos verificadores conferem.</p>';
+    if (type === 'Chave NF-e') extra = '<p class="res-why">O dígito verificador da chave confere. O que a chave informa:</p>' + keyDetails(r.normalized);
+    out.innerHTML = `<div class="res ok"><p class="res-title">✓ ${esc(type)} ${type === 'Chave NF-e' ? 'válida' : 'válido'}</p><p class="res-value">${esc(shown)}</p>${extra}</div>`;
+  } else {
+    out.innerHTML = `<div class="res bad"><p class="res-title">✗ ${esc(type === '—' ? 'Formato não reconhecido' : type + (type === 'Chave NF-e' ? ' inválida' : ' inválido'))}</p><p class="res-value">${esc(shown)}</p><p class="res-why">${esc(friendly(r.reason))}</p></div>`;
+  }
+}
+
+const input = document.getElementById('single');
+document.getElementById('single-form').addEventListener('submit', e => { e.preventDefault(); showSingle(input.value); });
+input.addEventListener('input', () => {
+  const t = detect(input.value).type;
+  if (t && t !== 'unknown') showSingle(input.value); else out.innerHTML = '';
+});
+
+// ---------- exemplos fictícios (gerados na hora, com dígitos válidos) ----------
+const rnd = (alphabet, n) => Array.from({ length: n }, () => alphabet[Math.floor(Math.random() * alphabet.length)]).join('');
+const D = '0123456789', A = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+function withDV(base, extra, validate) {
+  for (let i = 0; i < 10 ** extra; i++) {
+    const cand = base + String(i).padStart(extra, '0');
+    if (validate(cand).valid) return cand;
+  }
+  return null;
+}
+function exCNPJ(alpha) {
+  for (;;) {
+    const base = alpha ? rnd(D, 2) + rnd(A, 6) + '0001' : rnd(D, 8) + '0001';
+    if (alpha && !/[A-Z]/.test(base)) continue;
+    const v = withDV(base, 2, validateCNPJ); if (v) return v;
+  }
+}
+const exCPF = () => { for (;;) { const v = withDV(rnd(D, 9), 2, validateCPF); if (v) return v; } };
+function exNFe() {
+  const now = new Date();
+  const aamm = String(now.getFullYear()).slice(2) + String(now.getMonth() + 1).padStart(2, '0');
+  const base = '35' + aamm + exCNPJ(false) + '55' + '001' + rnd(D, 9) + '1' + rnd(D, 8);
+  return withDV(base, 1, validateNFeKey);
+}
+const EX = {
+  'cnpj-alfa': () => fmtCNPJ(exCNPJ(true)),
+  'cnpj': () => fmtCNPJ(exCNPJ(false)),
+  'cpf': () => fmtCPF(exCPF()),
+  'nfe': () => fmtKey(exNFe()),
+  'bad': () => { const v = exCNPJ(true); const last = (Number(v[13]) + 1) % 10; return fmtCNPJ(v.slice(0, 13) + last); },
+};
+document.querySelectorAll('[data-ex]').forEach(b => b.addEventListener('click', () => { input.value = EX[b.dataset.ex](); showSingle(input.value); }));
+
+// ---------- lote ----------
+let lastCsv = '';
+document.getElementById('batch-run').addEventListener('click', () => {
+  const lines = document.getElementById('batch').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean).slice(0, 2000);
+  const rows = lines.map(l => ({ raw: l, res: check(l) })).filter(x => x.res);
+  const okCount = rows.filter(x => x.res.r.valid).length;
+  document.getElementById('batch-sum').textContent = rows.length ? `${rows.length} conferidos · ${okCount} válidos · ${rows.length - okCount} com problema` : 'Nenhum número encontrado.';
+  document.getElementById('batch-out').innerHTML = rows.length ? '<table><thead><tr><th>Valor</th><th>Tipo</th><th>Resultado</th></tr></thead><tbody>' +
+    rows.map(({ raw, res }) => `<tr><td class="v">${esc(raw)}</td><td>${esc(res.type)}</td><td>${res.r.valid ? '<span class="pill ok">válido</span>' : '<span class="pill bad">inválido</span> ' + esc(friendly(res.r.reason))}</td></tr>`).join('') +
+    '</tbody></table>' : '';
+  const q = s => '"' + String(s).replace(/"/g, '""') + '"';
+  lastCsv = 'valor;tipo;resultado;motivo\n' + rows.map(({ raw, res }) => [raw, res.type, res.r.valid ? 'válido' : 'inválido', res.r.valid ? '' : friendly(res.r.reason)].map(q).join(';')).join('\n');
+  document.getElementById('batch-copy').hidden = !rows.length;
+});
+document.getElementById('batch-copy').addEventListener('click', async e => {
+  try { await navigator.clipboard.writeText(lastCsv); e.target.textContent = 'Copiado!'; }
+  catch { e.target.textContent = 'Não foi possível copiar'; }
+  setTimeout(() => { e.target.textContent = 'Copiar resultado (CSV)'; }, 2000);
+});
+</script>
+</body>
+</html>
