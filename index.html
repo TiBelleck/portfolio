@@ -2,580 +2,295 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TiBelleck — Automação e Agentes de IA</title>
-<meta name="description" content="Portfólio de TiBelleck: automação de processos, agentes de IA e integrações (WhatsApp Cloud API, n8n, MCP). Autodidata, background em hardware e suporte técnico.">
-<meta property="og:title" content="TiBelleck — Automação e Agentes de IA">
-<meta property="og:description" content="Automação de processos, agentes de IA e integrações. Projetos com validação determinística e teste automatizado.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiago Rodrigues Belleck · Automação e IA para empresas</title>
+<meta name="description" content="Automatizo tarefas repetitivas: planilhas, leitura de notas fiscais, atendimento por WhatsApp e fluxos no n8n. Veja projetos funcionando.">
+<link rel="canonical" href="https://tibelleck.github.io/portfolio/">
+<meta property="og:title" content="Tiago Rodrigues Belleck · Automação e IA para empresas">
+<meta property="og:description" content="Planilhas, notas fiscais, WhatsApp e fluxos no n8n. A IA lê, o código confere.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://tibelleck.github.io/portfolio/">
+<meta property="og:image" content="https://tibelleck.github.io/portfolio/imagens/compartilhar.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07110e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2334d399'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='19' font-weight='700' fill='%2306231a' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0c0e'/%3E%3Ctext x='16' y='22' font-family='Inter,Arial,sans-serif' font-size='17' font-weight='700' fill='%2334d399' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
-<script>document.documentElement.className += ' js';</script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0b0c0e;
-    --bg-soft: #101215;
-    --card: #121417;
-    --card-hover: #15181c;
-    --line: #22262b;
-    --line-soft: #1a1d21;
-    --fg: #e7e9ec;
-    --fg-mid: #a2a8b0;
-    --fg-dim: #6e757e;
-    --accent: #34d399;
-    --accent-soft: rgba(52, 211, 153, 0.12);
-    --accent-line: rgba(52, 211, 153, 0.28);
-    --amber: #e0a960;
-    --wide: 1080px;
-    --text-col: 680px;
-    --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Consolas, monospace;
-  }
+:root{color-scheme:dark;--bg:#07110e;--raise:#0d1a16;--line:#21332c;--ink:#f1f4f2;--mid:#b3c0ba;--dim:#8a9992;--green:#34d399;--deep:#06231a;--paper:#f5f4ee;--red:#c2321f}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,'Segoe UI',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,Arial,sans-serif;line-height:1.12;letter-spacing:-.018em;font-weight:600;font-stretch:118%;text-wrap:balance}
+h1{font-size:clamp(2rem,4.1vw,3.35rem);line-height:1.06}h2{font-size:clamp(1.6rem,3vw,2.4rem)}h3{font-size:1.2rem;letter-spacing:-.008em}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
+.band{padding:clamp(56px,7vw,96px) max(5vw,20px)}
+.in{max-width:1180px;margin:auto}
+.sub{color:var(--mid);max-width:60ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:9px;font-weight:600;text-decoration:none;border:1px solid var(--line)}
+.btn:hover{border-color:var(--dim)}.btn.go{background:var(--green);color:var(--deep);border-color:var(--green)}.btn.go:hover{background:#5be3b1}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.more{color:var(--green);font-weight:600;text-underline-offset:5px;display:inline-block;padding:10px 0}
+header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,20px)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px}
+.me{display:flex;align-items:center;gap:11px;font-weight:600;font-stretch:112%;text-decoration:none;white-space:nowrap}.me img{width:36px;height:36px;border-radius:50%}
+nav{display:flex;gap:26px}nav a{color:var(--mid);text-decoration:none;font-size:.95rem;padding:12px 0}nav a:hover{color:var(--ink)}
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+.hero{padding-block:clamp(32px,4vw,56px) clamp(56px,6vw,88px);background:radial-gradient(60% 90% at 82% 40%,#12402f 0,#0a1f18 45%,#07110e 100%)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.hero .sub{font-size:1.125rem;margin:20px 0 28px}
+.mesa{position:relative;padding:14px 18px 0 0}
+.mesa::before,.mesa::after{content:"";position:absolute;inset:14px 18px 0 0;background:#cfd3c8;border-radius:6px;transform:rotate(2.6deg) translate(10px,-4px)}.mesa::after{background:#e2e3da;transform:rotate(1.2deg) translate(4px,-2px)}
+.nota{position:relative;z-index:1;overflow:hidden;background:var(--paper);color:#17191b;border-radius:6px;padding:20px 24px;box-shadow:0 30px 60px -20px #000;font-size:.95rem}
+.luz{position:absolute;left:0;right:0;top:0;height:90px;margin-top:-90px;pointer-events:none;opacity:0;background:linear-gradient(#34d39900,#34d39955);border-bottom:2px solid #12a673}
+.lendo .luz{animation:ler 1.1s ease-in-out}@keyframes ler{0%{opacity:1;transform:none}92%{opacity:1}100%{opacity:0;transform:translateY(430px)}}
+.plan{width:100%;border-collapse:collapse;margin-top:18px;font-size:.92rem;font-variant-numeric:tabular-nums}.plan caption{text-align:left;font-weight:600;padding-bottom:8px}
+.plan td{border:1px solid #2b4a3e;padding:7px 12px;height:37px;background:#0a1a14;transition:background .5s}.plan td:nth-child(2){text-align:right;white-space:nowrap}.plan .bom td:last-child{color:var(--green)}.plan .ruim td:last-child{color:#ff9d8c}.plan .nova td{background:#17503b}
+.nota .top{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid #17191b;padding-bottom:10px;margin-bottom:14px}
+.nota .top b{font-size:1.05rem}.nota small{color:#595e63;font-size:.84rem}
+.nota label{display:block;font-weight:600;font-size:.88rem;margin-bottom:5px}
+.nota input{width:100%;min-height:46px;font:500 1rem Archivo,system-ui,Arial,sans-serif;padding:0 12px;color:#17191b;background:#fff;border:1px solid #868c92;border-radius:6px;font-variant-numeric:tabular-nums}
+.nota input:focus-visible{outline-color:#0b7a55}
+.item{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #dcdad0;font-variant-numeric:tabular-nums}
+.dois{display:grid;grid-template-columns:1.25fr 1fr;gap:14px}.itens{margin:8px 0}.v{margin-top:12px;padding:12px 16px;border-radius:6px;font-weight:600}
+.ck{font-size:.88rem;font-weight:600;margin-top:5px;color:#0b6848}.ck.no{color:var(--red)}.ck.esp{color:#595e63}
+.v{background:#0b6848;color:#fff}.v.no{background:var(--red)}.v.esp{background:#3b4642}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.try button{font:600 .88rem Archivo,system-ui,Arial,sans-serif;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid #868c92;background:none;color:var(--ink);cursor:pointer}.try button:hover{border-color:var(--ink)}
+.cap{color:var(--dim);font-size:.88rem;margin-top:14px}
 
-  body {
-    font-family: var(--sans);
-    background: var(--bg);
-    color: var(--fg);
-    font-size: 15px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    letter-spacing: -0.006em;
-  }
+.serv,.sobre{background:var(--paper);color:#10201a}
+.serv .sub,.sobre p{color:#3c4b45}
+.serv ul{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.serv li p{margin-top:8px;color:#3c4b45}.serv svg{display:block;width:52px;height:52px;margin-bottom:16px}
+.serv :focus-visible,.sobre :focus-visible{outline-color:#0b6848}
 
-  a { color: inherit; text-decoration: none; }
-  ::selection { background: var(--accent-soft); color: var(--fg); }
+.feat{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;margin-top:clamp(44px,6vw,80px)}
+.feat.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.feat.flip .shot{order:2}
+.shot{display:block;border-radius:12px;overflow:hidden;background:linear-gradient(140deg,#2a8f6c,#0d4a37)}
+a.shot{padding:clamp(18px,3vw,40px) clamp(18px,3vw,40px) 0}a.shot img{width:100%;border-radius:8px 8px 0 0;box-shadow:0 -1px 0 #ffffff40,0 20px 50px #0009;transition:transform .3s}a.shot:hover img{transform:translateY(-6px)}
+.feat p{color:var(--mid);margin-top:14px}.feat p.st{color:var(--green);font-weight:600;font-size:.9rem;margin:0 0 8px}
+.feat p strong{color:var(--ink)}
+.phones{display:flex;justify-content:center;gap:22px;padding:36px 20px 0}
+.phone{width:216px;background:#f4f5f6;color:#17191b;border:7px solid #050607;border-bottom:0;border-radius:28px 28px 0 0;padding:20px 14px 18px;font-size:13px;line-height:1.4}
+.phone:last-child{margin-top:36px}
+.phone b{display:block;font-size:15px}.phone .pic{height:88px;border-radius:8px;margin:10px 0;background:#cbd8e0;overflow:hidden}
+.phone .l{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #d9dcdf}
+.phone .b{margin-top:10px;border-radius:7px;padding:9px;text-align:center;font-weight:600;background:#0b6848;color:#fff}.phone .b.w{background:none;border:1px solid #868c92;color:#17191b;margin-top:7px}
+.list{list-style:none;padding:0;margin-top:28px;border-top:1px solid var(--line)}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) 150px;gap:8px 32px;padding:22px 0;border-bottom:1px solid var(--line)}
+.list p{color:var(--mid)}.list span{color:var(--dim);font-size:.92rem}
 
-  .wrap { max-width: var(--wide); margin: 0 auto; padding: 0 1.75rem; }
-  section { padding: 4.5rem 0; }
-  .divider { height: 1px; background: var(--line-soft); max-width: var(--wide); margin: 0 auto; }
+.how{background:var(--raise)}
+.how ol{padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:36px}
+.how li p{color:var(--mid);margin-top:8px}
 
-  /* ---------- nav ---------- */
-  .nav {
-    position: sticky; top: 0; z-index: 60;
-    background: rgba(11, 12, 14, 0.82);
-    backdrop-filter: saturate(140%) blur(10px);
-    -webkit-backdrop-filter: saturate(140%) blur(10px);
-    border-bottom: 1px solid var(--line-soft);
-  }
-  .nav-inner {
-    max-width: var(--wide); margin: 0 auto; padding: 0 1.75rem;
-    height: 58px; display: flex; align-items: center; justify-content: space-between;
-  }
-  .brand { font-weight: 600; font-size: 0.95rem; letter-spacing: -0.02em; }
-  .brand i { color: var(--accent); font-style: normal; }
-  .nav-links { display: flex; gap: 1.75rem; }
-  .nav-links a {
-    font-size: 0.855rem; color: var(--fg-mid); font-weight: 450;
-    transition: color 0.18s ease;
-  }
-  .nav-links a:hover { color: var(--fg); }
-  .nav-mail {
-    font-size: 0.82rem; color: var(--fg-mid);
-    border: 1px solid var(--line); border-radius: 7px;
-    padding: 0.36rem 0.8rem; transition: all 0.18s ease;
-  }
-  .nav-mail:hover { border-color: var(--accent-line); color: var(--accent); }
-  .burger { display: none; background: none; border: 0; color: var(--fg-mid); font-size: 1.15rem; cursor: pointer; padding: 0.3rem; }
-
-  /* ---------- hero ---------- */
-  .hero {
-    position: relative; overflow: hidden;
-    padding: 4.75rem 0 4rem;
-  }
-  .hero::before {
-    content: ''; position: absolute; inset: -40% 30% auto -10%;
-    height: 480px; pointer-events: none;
-    background: radial-gradient(ellipse at center, rgba(52,211,153,0.055), transparent 62%);
-  }
-  .hero-inner { position: relative; max-width: 760px; }
-  .status-chip {
-    display: inline-flex; align-items: center; gap: 0.45rem;
-    font-size: 0.755rem; font-weight: 500; letter-spacing: 0.01em;
-    color: var(--accent); background: var(--accent-soft);
-    border: 1px solid var(--accent-line); border-radius: 100px;
-    padding: 0.3rem 0.7rem 0.3rem 0.6rem; margin-bottom: 1.4rem;
-  }
-  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(52,211,153,0.16); }
-  .kicker { font-size: 0.83rem; color: var(--fg-dim); font-family: var(--mono); margin-bottom: 0.85rem; letter-spacing: 0; }
-  h1 {
-    font-size: clamp(1.75rem, 3.1vw, 2.32rem);
-    line-height: 1.18; font-weight: 700; letter-spacing: -0.03em;
-    margin-bottom: 1.05rem; text-wrap: balance; max-width: 19ch;
-  }
-  h1 em { font-style: normal; color: var(--accent); }
-  .lede { font-size: 0.985rem; color: var(--fg-mid); line-height: 1.68; margin-bottom: 1.9rem; max-width: 62ch; }
-  .cta-row { display: flex; gap: 0.65rem; flex-wrap: wrap; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 0.4rem;
-    font-size: 0.87rem; font-weight: 550; border-radius: 8px;
-    padding: 0.62rem 1.15rem; transition: all 0.18s ease; border: 1px solid transparent;
-  }
-  .btn-solid { background: var(--accent); color: #06231a; }
-  .btn-solid:hover { background: #4ade9f; transform: translateY(-1px); }
-  .btn-line { border-color: var(--line); color: var(--fg-mid); }
-  .btn-line:hover { border-color: var(--fg-dim); color: var(--fg); }
-
-  /* ---------- section head ---------- */
-  .eyebrow {
-    font-family: var(--mono); font-size: 0.755rem; color: var(--accent);
-    letter-spacing: 0.02em; margin-bottom: 0.5rem;
-  }
-  h2 { font-size: 1.42rem; font-weight: 650; letter-spacing: -0.024em; margin-bottom: 0.5rem; }
-  .sec-sub { font-size: 0.925rem; color: var(--fg-dim); margin-bottom: 2.4rem; max-width: 52ch; }
-
-  /* ---------- about ---------- */
-  .about-grid { display: grid; grid-template-columns: 1fr 340px; gap: 3.5rem; align-items: start; }
-  .about p { color: var(--fg-mid); margin-bottom: 1rem; max-width: 60ch; }
-  .about p:last-child { margin-bottom: 0; }
-  .about strong { color: var(--fg); font-weight: 600; }
-
-  .track { display: flex; flex-direction: column; }
-  .track-item { position: relative; padding: 0 0 1.5rem 1.4rem; border-left: 1px solid var(--line); }
-  .track-item:last-child { padding-bottom: 0; border-left-color: transparent; }
-  .track-item::before {
-    content: ''; position: absolute; left: -3.5px; top: 5px;
-    width: 7px; height: 7px; border-radius: 50%;
-    background: var(--bg); border: 1.5px solid var(--line);
-  }
-  .track-item.now::before { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 3px rgba(52,211,153,0.14); }
-  .track-when { font-family: var(--mono); font-size: 0.72rem; color: var(--fg-dim); letter-spacing: 0.02em; }
-  .track-what { font-size: 0.925rem; font-weight: 550; margin-top: 0.1rem; }
-  .track-detail { font-size: 0.855rem; color: var(--fg-dim); margin-top: 0.15rem; line-height: 1.55; }
-
-  /* ---------- skills ---------- */
-  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(212px, 1fr)); gap: 1rem; }
-  .skill {
-    background: var(--card); border: 1px solid var(--line-soft);
-    border-radius: 11px; padding: 1.1rem 1.15rem;
-  }
-  .skill h3 {
-    font-size: 0.775rem; font-weight: 600; color: var(--fg-dim);
-    text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.8rem;
-  }
-  .tags { display: flex; flex-wrap: wrap; gap: 0.38rem; }
-  .tag {
-    font-size: 0.775rem; color: var(--fg-mid); background: var(--bg-soft);
-    border: 1px solid var(--line-soft); border-radius: 6px; padding: 0.24rem 0.55rem;
-  }
-
-  /* ---------- projects ---------- */
-  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(322px, 1fr)); gap: 1.1rem; }
-  .proj {
-    background: var(--card); border: 1px solid var(--line-soft); border-radius: 13px;
-    padding: 1.45rem; display: flex; flex-direction: column;
-    transition: border-color 0.22s ease, background 0.22s ease, transform 0.22s ease;
-  }
-  .proj:hover { border-color: var(--line); background: var(--card-hover); transform: translateY(-2px); }
-  .proj-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.8rem; margin-bottom: 0.6rem; }
-  .proj h3 { font-size: 1.005rem; font-weight: 600; letter-spacing: -0.018em; line-height: 1.3; }
-  .chip {
-    flex-shrink: 0; font-size: 0.68rem; font-weight: 550; letter-spacing: 0.01em;
-    border-radius: 100px; padding: 0.2rem 0.55rem; white-space: nowrap;
-  }
-  .chip.open { color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-line); }
-  .chip.closed { color: var(--fg-dim); background: rgba(255,255,255,0.03); border: 1px solid var(--line); }
-  .chip.build { color: var(--amber); background: rgba(224,169,96,0.1); border: 1px solid rgba(224,169,96,0.24); }
-  .proj-desc { font-size: 0.885rem; color: var(--fg-mid); line-height: 1.62; margin-bottom: 0.9rem; }
-  .proj-note {
-    font-size: 0.815rem; color: var(--fg-dim); line-height: 1.6;
-    background: var(--bg-soft); border-left: 2px solid var(--accent-line);
-    border-radius: 0 7px 7px 0; padding: 0.7rem 0.85rem; margin-bottom: 1rem;
-  }
-  .proj-note b { color: var(--fg-mid); font-weight: 550; }
-  .proj-foot {
-    margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--line-soft);
-    display: flex; align-items: center; justify-content: space-between; gap: 0.8rem;
-  }
-  .proj-tags { display: flex; flex-wrap: wrap; gap: 0.32rem; }
-  .proj-tags .tag { font-size: 0.735rem; padding: 0.18rem 0.45rem; }
-  .proj-link { font-size: 0.83rem; font-weight: 550; color: var(--accent); white-space: nowrap; transition: opacity 0.18s ease; }
-  .proj-link:hover { opacity: 0.78; }
-  .proj-link.off { color: var(--fg-dim); font-weight: 450; cursor: default; }
-
-  /* ---------- contact ---------- */
-  .contact {
-    background: var(--card); border: 1px solid var(--line-soft); border-radius: 15px;
-    padding: 2.6rem 2rem; text-align: center; position: relative; overflow: hidden;
-  }
-  .contact::before {
-    content: ''; position: absolute; inset: -60% 20% auto 20%; height: 260px; pointer-events: none;
-    background: radial-gradient(ellipse at center, rgba(52,211,153,0.07), transparent 65%);
-  }
-  .contact > * { position: relative; }
-  .contact h2 { margin-bottom: 0.4rem; }
-  .contact p { font-size: 0.93rem; color: var(--fg-dim); margin-bottom: 1.5rem; }
-  .contact .cta-row { justify-content: center; }
-
-  footer { border-top: 1px solid var(--line-soft); padding: 1.8rem 0; }
-  .foot-inner {
-    max-width: var(--wide); margin: 0 auto; padding: 0 1.75rem;
-    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    font-size: 0.815rem; color: var(--fg-dim);
-  }
-  .foot-inner a { transition: color 0.18s ease; }
-  .foot-inner a:hover { color: var(--accent); }
-
-  /* ---------- motion ----------
-     Só esconde quando o JS confirmou que está ativo. Sem isso, um erro de
-     script deixaria metade do portfólio invisível — conteúdo não pode
-     depender de animação para existir. */
-  .js .rise { opacity: 0; transform: translateY(12px); transition: opacity 0.5s ease, transform 0.5s ease; }
-  .js .rise.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) {
-    .js .rise { opacity: 1; transform: none; transition: none; }
-    html { scroll-behavior: auto; }
-  }
-
-  /* ---------- responsive ---------- */
-  @media (max-width: 900px) {
-    .about-grid { grid-template-columns: 1fr; gap: 2.25rem; }
-  }
-  @media (max-width: 680px) {
-    section { padding: 3.25rem 0; }
-    .hero { padding: 3.25rem 0 2.75rem; }
-    .nav-links { display: none; }
-    .nav-links.show {
-      display: flex; position: absolute; top: 58px; left: 0; right: 0;
-      flex-direction: column; gap: 0; background: var(--bg-soft);
-      border-bottom: 1px solid var(--line); padding: 0.4rem 1.75rem 0.9rem;
-    }
-    .nav-links.show a { padding: 0.55rem 0; }
-    .nav-mail { display: none; }
-    .burger { display: block; }
-    .proj-foot { flex-direction: column; align-items: flex-start; gap: 0.7rem; }
-    .foot-inner { flex-direction: column; text-align: center; gap: 0.5rem; }
-  }
+.sobre .in{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.sobre .foto{width:100%;border-radius:10px}
+.sobre p{margin-top:16px;max-width:66ch;font-size:1.06rem}
+.sobre h3{margin-top:40px}dd b{display:block;font-weight:600}dl{margin-top:14px;border-top:1px solid #c9cdc3}dl div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 24px;padding:14px 0;border-bottom:1px solid #c9cdc3}
+dt{font-weight:600}dd{margin:0}
+.fim{background:#0c4a36}.fim .sub{color:#d5e5dd;margin-bottom:26px}
+.fim .btn{border-color:#6fa18e}.fim .btn.go{border-color:var(--green)}
+footer{padding:26px max(5vw,20px);color:var(--dim);font-size:.9rem}
+@media(max-width:920px){.hero .in,.feat,.feat.flip{grid-template-columns:minmax(0,1fr)}.feat.flip .shot{order:0}.serv ul,.how ol{grid-template-columns:repeat(2,minmax(0,1fr))}.list li{grid-template-columns:minmax(0,1fr)}.sobre .in{grid-template-columns:minmax(0,1fr)}.sobre .foto{width:190px}}
+@media(max-width:560px){header .in{flex-wrap:wrap;gap:0 16px;padding-top:8px}nav{width:100%;gap:0;justify-content:space-between}nav a{padding:10px 0}html{scroll-padding-top:104px}.serv ul,.how ol{grid-template-columns:minmax(0,1fr);gap:24px}dl div{grid-template-columns:minmax(0,1fr)}.nota{padding:16px}.dois{grid-template-columns:minmax(0,1fr);gap:10px}#num{white-space:nowrap}.plan td{padding:7px 8px}.phones{gap:10px;padding-inline:10px}.phone{width:50%;border-width:5px;padding:16px 10px;font-size:12px}.btn{width:100%;justify-content:center;padding:0 10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<header><div class="in">
+  <a class="me" href="#topo"><img src="imagens/tiago.webp" alt="" width="36" height="36">Tiago Rodrigues Belleck</a>
+  <nav aria-label="Seções"><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav>
+</div></header>
 
-<header class="nav">
-  <div class="nav-inner">
-    <a href="#top" class="brand">TiBelleck<i>.</i></a>
-    <nav class="nav-links" id="links">
-      <a href="#sobre">Sobre</a>
-      <a href="#stack">Stack</a>
-      <a href="#projetos">Projetos</a>
-      <a href="#contato">Contato</a>
-      <a href="https://www.linkedin.com/in/tibelleck" target="_blank" rel="noopener">LinkedIn</a>
-    </nav>
-    <a href="mailto:tirodrigues@gmail.com" class="nav-mail">Falar comigo</a>
-    <button class="burger" id="burger" aria-label="Menu">☰</button>
+<main id="topo">
+<section class="band hero"><div class="in">
+  <div>
+    <h1>Automação e IA para eliminar o trabalho repetitivo da sua empresa</h1>
+    <p class="sub">Desenvolvo planilhas automáticas, leitura de notas fiscais e atendimento por WhatsApp. A IA interpreta, e cada número é conferido por código testado.</p>
+    <div class="row"><a class="btn go" href="#contato">Falar sobre um projeto</a><a class="btn" href="#projetos">Ver projetos</a></div>
   </div>
-</header>
+  <div>
+    <div class="mesa"><div class="nota" id="nota"><i class="luz"></i>
+      <div class="top"><div><b id="nome">Oficina Exemplo Ltda.</b> <small>Nota fiscal fictícia</small></div><small id="num">Nº 000.123</small></div>
+      <div class="dois"><div>
+      <label for="cnpj">CNPJ</label>
+      <input id="cnpj" value="11.222.333/0001-81" autocomplete="off" spellcheck="false" aria-describedby="ck1">
+      <p class="ck" id="ck1">Dígitos conferem</p>
+      </div><div>
+      <label for="total">Total da nota (R$)</label>
+      <input id="total" value="420,00" inputmode="decimal" autocomplete="off" aria-describedby="ck2">
+      <p class="ck" id="ck2">A soma dos itens bate</p>
+      </div></div>
+      <div class="itens" id="itens"><div class="item"><span>Pastilha de freio, 2 un.</span><span>R$ 240,00</span></div><div class="item"><span>Mão de obra</span><span>R$ 180,00</span></div></div>
+      <p class="v" id="v">Aprovada para a planilha</p>
+    </div></div>
+    <table class="plan"><caption>Planilha de controle</caption><tbody id="plan"><tr class="bom"><td>Oficina Exemplo</td><td>R$ 420,00</td><td>Conferida</td></tr><tr class="bom"><td>Autopeças Modelo</td><td>R$ 890,00</td><td>Conferida</td></tr><tr class="ruim"><td>Guincho Teste</td><td>R$ 350,00</td><td>Revisar total</td></tr></tbody></table>
+      <div class="try"><button type="button" id="erro">Colocar um erro</button><button type="button" id="ver">Ver demonstração</button></div>
+    <p class="cap">Demonstração com dados fictícios. Altere o CNPJ ou o total para testar a conferência.</p>
+  </div>
+</div></section>
 
-<main id="top">
+<section class="band serv" id="servicos"><div class="in">
+  <h2>Serviços</h2>
+  <p class="sub">Projetos com escopo, prazo e preço definidos antes de começar.</p>
+  <ul>
+    <li><svg viewBox="0 0 52 52" fill="none" stroke="#0b6848" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="5" y="8" width="42" height="36" rx="3"/><path d="M5 19h42M5 31h42M20 8v36"/><path fill="#34d399" d="M20 19h27v12H20z"/></svg><h3>Planilhas automáticas</h3><p>Cálculos, resumos e relatórios no Excel ou no Google Sheets, sem copiar e colar.</p></li>
+    <li><svg viewBox="0 0 52 52" fill="none" stroke="#0b6848" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M11 4h20l10 10v34H11z"/><path fill="#34d399" d="M31 4v10h10z"/><path d="M18 24h16M18 32h16M18 40h9"/></svg><h3>Leitura de documentos</h3><p>Dados de notas, boletos e orçamentos em PDF extraídos, conferidos e organizados.</p></li>
+    <li><svg viewBox="0 0 52 52" fill="none" stroke="#0b6848" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M44 26a18 18 0 1 1-6-13.4"/><path d="M39 4v9h-9"/><path fill="#34d399" d="M21 18l14 8-14 8z"/></svg><h3>Rotinas automáticas</h3><p>Programas sob medida que executam as etapas repetidas todos os dias pela equipe.</p></li>
+    <li><svg viewBox="0 0 52 52" fill="none" stroke="#0b6848" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M15 26h9M31 15h-3q-4 0-4 5v12q0 5 4 5h3"/><rect x="4" y="20" width="12" height="12" rx="3" fill="#34d399"/><rect x="32" y="9" width="14" height="12" rx="3"/><rect x="32" y="31" width="14" height="12" rx="3"/></svg><h3>Integração de sistemas</h3><p>Fluxos no n8n que levam a informação de um serviço a outro, sem redigitação.</p></li>
+  </ul>
+</div></section>
 
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-inner">
-        <span class="status-chip"><span class="dot"></span>Disponível para projetos freelance</span>
-        <p class="kicker">Automação de processos · Agentes de IA</p>
-        <h1>Automação de IA que <em>você pode conferir</em>.</h1>
-        <p class="lede">Construo sistemas que tiram pessoas de tarefa repetitiva — atendimento por WhatsApp, leitura de documento fiscal, integração entre sistemas. Com o cuidado que costuma faltar: o modelo lê e redige, mas quem valida número, documento e regra de negócio é código determinístico e testado.</p>
-        <div class="cta-row">
-          <a href="#projetos" class="btn btn-solid">Ver projetos</a>
-          <a href="https://github.com/TiBelleck" target="_blank" rel="noopener" class="btn btn-line">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/tibelleck" target="_blank" rel="noopener" class="btn btn-line">LinkedIn ↗</a>
-        </div>
-      </div>
+<section class="band" id="projetos"><div class="in">
+  <h2>Projetos em destaque</h2>
+
+  <article class="feat">
+    <a class="shot" href="painel-oficina/"><img src="imagens/painel.webp" alt="Painel com indicadores da oficina e gráfico de faturamento por mês" width="1534" height="988"></a>
+    <div><p class="st">Online, com dados fictícios</p><h3>Painel de pós-venda de oficina</h3>
+    <p>Acompanha faturamento, entregas no prazo e satisfação em 4.256 ordens de serviço, com filtros por cidade, serviço e consultor.</p>
+    <p><strong>Principal achado:</strong> a oficina cresceu 13%, mas o atraso na entrega reduz a nota do cliente de 4,2 para 3,2.</p>
+    <a class="more" href="painel-oficina/">Abrir o painel</a></div>
+  </article>
+
+  <article class="feat flip">
+    <a class="shot" href="validador/"><img src="imagens/validador.webp" alt="Validador conferindo uma lista de CNPJ e CPF e apontando um erro" loading="lazy" width="1140" height="761"></a>
+    <div><p class="st">Online e grátis</p><h3>Validador de CNPJ, CPF e nota fiscal</h3>
+    <p>Confere um número ou uma coluna inteira do Excel e aponta onde está o erro. Aceita o novo CNPJ, com letras.</p>
+    <p><strong>Privacidade:</strong> o processamento ocorre no navegador. Nenhum dado é enviado ou salvo.</p>
+    <a class="more" href="validador/">Usar o validador</a></div>
+  </article>
+
+  <article class="feat">
+    <div class="shot phones" role="img" aria-label="Ilustração de duas telas do aplicativo: registro na portaria e aprovação">
+      <div class="phone"><b>Nova entrada</b>Portaria
+        <div class="pic"><svg viewBox="0 0 190 88" width="100%" height="100%" preserveAspectRatio="xMidYMax slice"><path fill="#7d8b95" d="M0 70h190v18H0z"/><path fill="#2f6f8f" d="M32 64V50q2-6 12-8l16-14q4-4 10-4h36q7 0 12 5l13 13 20 4q8 2 8 9v9z"/><path fill="#cfe6f0" d="M64 41l11-10q2-2 5-2h10v12zM95 29h11q4 0 7 3l9 9H95z"/><path fill="#245870" d="M32 56h127v8H32z"/><g fill="#17191b"><circle cx="58" cy="65" r="11"/><circle cx="133" cy="65" r="11"/></g><g fill="#c9d0d4"><circle cx="58" cy="65" r="5"/><circle cx="133" cy="65" r="5"/></g></svg></div>
+        <div class="l"><span>Placa</span><span>ABC1D23</span></div><div class="l"><span>Fotos</span><span>4</span></div><div class="b">Enviar</div></div>
+      <div class="phone"><b>Aguardando você</b>Autorização
+        <div class="l" style="margin-top:10px"><span>Placa</span><span>ABC1D23</span></div><div class="l"><span>Chegada</span><span>09:42</span></div><div class="l"><span>Tipo</span><span>Entrada</span></div><div class="b">Aprovar</div><div class="b w">Pedir correção</div><div class="b w">Recusar</div></div>
     </div>
-  </section>
+    <div><p class="st">Piloto entregue</p><h3>Check-in de guinchos</h3>
+    <p>Aplicativo de celular para registrar a entrada e a saída de veículos por guincho, com fotos feitas na portaria e aprovação do responsável.</p>
+    <p><strong>Sem servidor pago:</strong> as fotos ficam no Google Drive e os registros, no Google Sheets, com histórico de cada ação.</p>
+    <p class="cap">Uso interno. As telas são uma ilustração com dados fictícios.</p></div>
+  </article>
 
-  <div class="divider"></div>
+  <h2 style="margin-top:clamp(64px,8vw,104px)">Outros projetos</h2>
+  <ul class="list">
+    <li><h3>Extrator de documentos fiscais</h3><p>Lê foto ou PDF de nota, boleto e orçamento e confere os dados antes de gravar. Tem 27 testes automatizados. <a class="more" style="padding:0" href="https://github.com/TiBelleck/ai-document-extractor">Ver o código</a></p><span>Código aberto</span></li>
+    <li><h3>Atendimento por WhatsApp com IA</h3><p>Responde clientes pelo canal oficial da Meta, com cada empresa separada das outras. Tem 84 testes automatizados.</p><span>Código sob demanda</span></li>
+    <li><h3>Acompanhamento de sinistro</h3><p>Informa o segurado sobre cada etapa do reparo do veículo, com mensagens predefinidas para evitar informação incorreta.</p><span>Estudo de caso</span></li>
+    <li><h3>Triagem de diagnóstico automotivo</h3><p>Recebe o relato do motorista e indica causas possíveis, checagens seguras e quando parar o veículo.</p><span>Em construção</span></li>
+    <li><h3>NEXUS</h3><p>Assistente de voz que pesquisa na internet, lê arquivos e guarda lembretes, com permissões limitadas.</p><span>Projeto pessoal</span></li>
+  </ul>
+</div></section>
 
-  <section id="sobre">
-    <div class="wrap rise">
-      <p class="eyebrow">// sobre</p>
-      <h2>Da bancada de hardware para automação e IA</h2>
-      <p class="sec-sub">Caminho pouco comum — e é exatamente de onde vem a parte prática.</p>
-      <div class="about-grid">
-        <div class="about">
-          <p><strong>Autodidata, com 1 ano de faculdade de Inteligência Artificial.</strong> Antes de migrar para desenvolvimento, tive uma loja de informática: venda e manutenção de hardware, redes, reparo de impressoras. Ali se aprende a resolver problema técnico direto com quem está usando — sem manual, sem suporte de terceiro para escalar, no que funciona de verdade.</p>
-          <p>Hoje aplico a mesma lógica em automação e agentes de IA. A diferença que faço questão de manter: <strong>modelo de linguagem não decide o que não deveria decidir.</strong> Ele lê, resume e redige. Quem confere dígito verificador, soma de item e regra de negócio é código que eu escrevo e testo.</p>
-          <p>Trabalho com Python, n8n, MCP e integrações — WhatsApp Cloud API, OpenAI, Anthropic, Mistral. Documento decisão técnica junto com a entrega, para o cliente entender o que está rodando em vez de receber uma caixa-preta.</p>
-        </div>
-        <div class="track">
-          <div class="track-item">
-            <p class="track-when">BASE · 2011–2013</p>
-            <p class="track-what">Loja de informática</p>
-            <p class="track-detail">Hardware, redes, reparo de impressoras e suporte direto ao cliente final.</p>
-          </div>
-          <div class="track-item">
-            <p class="track-when">2017–2022</p>
-            <p class="track-what">Vistoria, seguros e venda de veículos</p>
-            <p class="track-detail">Análise de seguros de automóveis e vistoria veicular, depois consultor de seminovos — a base do que hoje automatizo no pós-venda.</p>
-          </div>
-          <div class="track-item">
-            <p class="track-when">TRANSIÇÃO</p>
-            <p class="track-what">Tecnologia da Informação + autodidata</p>
-            <p class="track-detail">1 ano de Inteligência Artificial na UNIFAEL, depois estudo por conta própria: Python, JavaScript/TypeScript, automação de processos, cursos e selos (Microsoft Learn: Power BI e Fabric; DIO: Bradesco GenAI &amp; Dados).</p>
-          </div>
-          <div class="track-item">
-            <p class="track-when">HOJE</p>
-            <p class="track-what">Consultor técnico de pós-venda · Kavak</p>
-            <p class="track-detail">Desde abril de 2026. Além do atendimento, criei um painel de atendimento aos clientes, um app de pesquisa de satisfação e um app de check-in e check-out da portaria para os carros que entram e saem.</p>
-          </div>
-          <div class="track-item now">
-            <p class="track-when">FOCO</p>
-            <p class="track-what">Automação &amp; agentes de IA</p>
-            <p class="track-detail">WhatsApp Cloud API, n8n, MCP e validação determinística em cima de saída de LLM.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="band how"><div class="in">
+  <h2>Como funciona um projeto</h2>
+  <ol>
+    <li><h3>Diagnóstico</h3><p>Você apresenta a tarefa, a frequência e os sistemas usados. Eu avalio o que dá para automatizar.</p></li>
+    <li><h3>Escopo por escrito</h3><p>Entregas, prazo, preço e critério de conclusão definidos antes do início.</p></li>
+    <li><h3>Desenvolvimento e testes</h3><p>Trabalho com dados de exemplo sempre que possível. Suas senhas ficam com você.</p></li>
+    <li><h3>Entrega com guia</h3><p>Você valida o resultado e recebe instruções de uso, limites e solução de erros.</p></li>
+  </ol>
+</div></section>
 
-  <div class="divider"></div>
+<section class="band sobre" id="sobre"><div class="in">
+  <img class="foto" src="imagens/tiago.webp" alt="Foto de Tiago Rodrigues Belleck" width="460" height="460" loading="lazy">
+  <div>
+    <h2>Sobre mim</h2>
+    <p>Sou Tiago Rodrigues Belleck e desenvolvo automações e ferramentas com inteligência artificial para pequenas e médias empresas.</p>
+    <p>Minha carreira une tecnologia e setor automotivo: manutenção de computadores, vistoria de veículos, vendas e, hoje, pós-venda. Por isso, desenho cada solução a partir da rotina de quem vai usar.</p>
+    <h3>Experiência</h3>
+    <dl>
+      <div><dt>Kavak</dt><dd><b>Consultor técnico de pós-venda, desde abril de 2026</b>Criei ferramentas para a operação: painel de atendimento, pesquisa de satisfação e aplicativo de controle de portaria.</dd></div>
+      <div><dt>Concessionária Mitsubishi</dt><dd><b>Vistoriador e, depois, consultor de vendas de seminovos</b>Como terceirizado, vistoriei os veículos na entrada, com aprovação ou reprovação, e apoiei as avaliações. Em seguida, fui convidado para a equipe de vendas da própria concessionária.</dd></div>
+      <div><dt>Vistoria e seguros</dt><dd><b>Vistoriador de veículos</b>Vistoria veicular, com as certificações exigidas pelo Detran, e vistoria para seguradoras.</dd></div>
+      <div><dt>Loja de informática</dt><dd><b>Proprietário, por cerca de 3 anos</b>Manutenção de computadores, notebooks e impressoras, e venda de equipamentos e suprimentos.</dd></div>
+    </dl>
+    <h3>Formação e tecnologias</h3>
+    <dl>
+      <div><dt>Formação</dt><dd>Inteligência Artificial na UNIFAEL (1 ano cursado), Power BI e Fabric no Microsoft Learn, Bradesco GenAI &amp; Dados na DIO, Funilaria Automotiva no SENAI</dd></div>
+      <div><dt>Tecnologias</dt><dd>n8n, Python, JavaScript, TypeScript, SQL, Power BI, Apps Script, WhatsApp Cloud API, FastAPI, PostgreSQL, Docker</dd></div>
+    </dl>
+  </div>
+</div></section>
 
-  <section id="stack">
-    <div class="wrap rise">
-      <p class="eyebrow">// stack</p>
-      <h2>Ferramentas do dia a dia</h2>
-      <p class="sec-sub">O que uso de fato em projeto, não lista de currículo.</p>
-      <div class="skills">
-        <div class="skill">
-          <h3>Automação &amp; IA</h3>
-          <div class="tags">
-            <span class="tag">n8n</span>
-            <span class="tag">MCP</span>
-            <span class="tag">WhatsApp Cloud API</span>
-            <span class="tag">Webhooks</span>
-            <span class="tag">OCR</span>
-            <span class="tag">RPA</span>
-          </div>
-        </div>
-        <div class="skill">
-          <h3>Linguagens</h3>
-          <div class="tags">
-            <span class="tag">Python</span>
-            <span class="tag">JavaScript</span>
-            <span class="tag">TypeScript</span>
-            <span class="tag">SQL</span>
-            <span class="tag">Bash</span>
-            <span class="tag">PowerShell</span>
-          </div>
-        </div>
-        <div class="skill">
-          <h3>Backend &amp; dados</h3>
-          <div class="tags">
-            <span class="tag">FastAPI</span>
-            <span class="tag">Node.js</span>
-            <span class="tag">SQLAlchemy</span>
-            <span class="tag">SQLite</span>
-            <span class="tag">PostgreSQL</span>
-            <span class="tag">Docker</span>
-          </div>
-        </div>
-        <div class="skill">
-          <h3>Base técnica</h3>
-          <div class="tags">
-            <span class="tag">Git / GitHub</span>
-            <span class="tag">Testes automatizados</span>
-            <span class="tag">CI/CD</span>
-            <span class="tag">Linux</span>
-            <span class="tag">Hardware &amp; redes</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <section id="projetos">
-    <div class="wrap rise">
-      <p class="eyebrow">// projetos</p>
-      <h2>O que eu construí</h2>
-      <p class="sec-sub">Cada um com a decisão técnica que considero mais importante em destaque.</p>
-      <div class="projects">
-
-        <article class="proj">
-          <div class="proj-head">
-            <h3>Validador de CNPJ com letras, CPF e NF-e</h3>
-            <span class="chip open">no ar · grátis</span>
-          </div>
-          <p class="proj-desc">Ferramenta pública: cole um CNPJ (inclusive o novo formato alfanumérico), um CPF ou uma chave de NF-e e veja na hora se é válido e onde está o erro. Valida em lote, colando uma coluna do Excel.</p>
-          <p class="proj-note"><b>Roda 100% no navegador:</b> nada é enviado nem salvo. Usa as mesmas regras do extrator de documentos fiscais, cobertas por testes automatizados.</p>
-          <div class="proj-foot">
-            <div class="proj-tags">
-              <span class="tag">JavaScript</span><span class="tag">Validação fiscal</span>
-            </div>
-            <a class="proj-link" href="validador/">Usar agora →</a>
-          </div>
-        </article>
-
-        <article class="proj">
-          <div class="proj-head">
-            <h3>Extrator de documentos fiscais</h3>
-            <span class="chip open">público</span>
-          </div>
-          <p class="proj-desc">Lê nota fiscal, boleto ou orçamento — foto ou PDF — e extrai os campos com OCR + LLM. Se o dado pode ir para a planilha ou precisa de revisão humana, quem decide não é o modelo.</p>
-          <p class="proj-note"><b>Validação determinística antes de gravar:</b> dígito verificador de CNPJ (inclusive o formato alfanumérico vigente desde 31/07/2026) e CPF, dígito da chave de NF-e, CNPJ do emitente conferido contra o embutido na chave, e soma dos itens contra o total declarado. 27 testes automatizados, pipeline rodado contra API real de dois provedores.</p>
-          <div class="proj-foot">
-            <div class="proj-tags">
-              <span class="tag">Node.js</span><span class="tag">OCR + LLM</span><span class="tag">n8n</span>
-            </div>
-            <a class="proj-link" href="https://github.com/TiBelleck/ai-document-extractor" target="_blank" rel="noopener">Ver código →</a>
-          </div>
-        </article>
-
-        <article class="proj">
-          <div class="proj-head">
-            <h3>Painel de pós-venda de oficina</h3>
-            <span class="chip open">no ar · interativo</span>
-          </div>
-          <p class="proj-desc">Análise de 4.256 ordens de serviço de uma oficina fictícia: faturamento, ticket médio, entregas no prazo (ONTIME e OTIF), satisfação e comparação com o ano anterior, com filtros por cidade, serviço e consultor.</p>
-          <p class="proj-note"><b>Achado:</b> a oficina cresceu 13%, mas a entrega no prazo e a nota dos clientes caíram. Carro atrasado derruba a nota de 4,2 para 3,2.</p>
-          <div class="proj-foot">
-            <div class="proj-tags">
-              <span class="tag">Python</span><span class="tag">Análise de dados</span><span class="tag">DAX</span>
-            </div>
-            <a class="proj-link" href="painel-oficina/">Ver o painel →</a>
-          </div>
-        </article>
-
-        <article class="proj">
-          <div class="proj-head">
-            <h3>Check-in de guinchos</h3>
-            <span class="chip open">piloto entregue</span>
-          </div>
-          <p class="proj-desc">App de celular (PWA) para a portaria registrar a entrada e a saída de veículos trazidos por guincho: a portaria fotografa e registra, o autorizador aprova, recusa ou pede correção, o administrador acompanha.</p>
-          <p class="proj-note"><b>Sem servidor pago e com trilha de auditoria:</b> fotos organizadas no Google Drive, registros no Google Sheets, acesso por usuário cadastrado, bloqueio de autoautorização e proteção contra registro duplicado.</p>
-          <div class="proj-foot">
-            <div class="proj-tags">
-              <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Apps Script</span>
-            </div>
-            <span class="proj-link off">Uso interno</span>
-          </div>
-        </article>
-
-        <article class="proj">
-          <div class="proj-head">
-            <h3>Triagem de diagnóstico automotivo</h3>
-            <span class="chip build">em construção</span>
-          </div>
-          <p class="proj-desc">Recebe o relato de um defeito ("o carro esquentou e parou de ligar") e devolve sistemas envolvidos, causas candidatas, verificações seguras e quando parar o carro.</p>
-          <p class="proj-note"><b>Regra antes de IA:</b> triagem determinística para 9 sistemas do veículo, com o manual do fabricante como evidência (RAG). API, interface web e histórico em PostgreSQL, com 223 testes automatizados.</p>
-          <div class="proj-foot">
-            <div class="proj-tags">
-              <span class="tag">TypeScript</span><span class="tag">Fastify</span><span class="tag">PostgreSQL</span>
-            </div>
-            <span class="proj-link off">Repositório privado</span>
-          </div>
-        </article>
-
-        <article class="proj">
-          <div class="proj-head">
-            <h3>Motor de atendimento WhatsApp + IA</h3>
-            <span class="chip closed">privado</span>
-          </div>
-          <p class="proj-desc">Atendimento e vendas por WhatsApp sobre a Cloud API oficial da Meta — não biblioteca não-oficial, que coloca o número comercial do cliente em risco de banimento. Multi-cliente desde a base: cada negócio com seu número, sua personalidade de IA e conversas isoladas.</p>
-          <p class="proj-note"><b>84 testes cobrindo o que custa dinheiro ou confiança:</b> contenção de tentativa de manipular o bot pela mensagem do contato, token de cliente fora do banco, e recuperação de evento parado — processo que reinicia no meio do atendimento não deixa mais ninguém sem resposta.</p>
-          <div class="proj-foot">
-            <div class="proj-tags">
-              <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Cloud API</span>
-            </div>
-            <span class="proj-link off">Código sob demanda</span>
-          </div>
-        </article>
-
-        <article class="proj">
-          <div class="proj-head">
-            <h3>Acompanhamento de sinistro</h3>
-            <span class="chip closed">estudo de caso</span>
-          </div>
-          <p class="proj-desc">Automação de WhatsApp para reparo de veículo em sinistro: avisa segurado, corretor e seguradora sobre o status <em>antes</em> de perguntarem — cortando a ligação de quem só quer saber "como está meu carro".</p>
-          <p class="proj-note"><b>Nenhum LLM decide o público nem escreve detalhe técnico de reparo.</b> O telefone identifica quem perguntou por comparação determinística, e o texto sai pronto de uma base de etapas. Em contexto de seguro, modelo inventando detalhe de funilaria é responsabilidade civil.</p>
-          <div class="proj-foot">
-            <div class="proj-tags">
-              <span class="tag">n8n</span><span class="tag">MCP</span><span class="tag">WhatsApp</span>
-            </div>
-            <span class="proj-link off">Projeto próprio</span>
-          </div>
-        </article>
-
-        <article class="proj">
-          <div class="proj-head">
-            <h3>NEXUS</h3>
-            <span class="chip closed">privado</span>
-          </div>
-          <p class="proj-desc">Agente de voz: grava, transcreve e responde com um LLM que pode usar ferramenta — buscar na web, ler o próprio projeto, gravar memória permanente — sem virar um sistema generalista.</p>
-          <p class="proj-note"><b>Permissão mínima por ferramenta:</b> o agente só escreve dentro da própria área de memória, nunca no código-fonte — não tem como se auto-modificar por conversa. Testado contra API real, não simulação: pedi pra "lembrar" algo, conferi lendo o arquivo gerado, e recuperei a mesma memória numa sessão nova, sem histórico.</p>
-          <div class="proj-foot">
-            <div class="proj-tags">
-              <span class="tag">Python</span><span class="tag">Whisper</span><span class="tag">Tool calling</span>
-            </div>
-            <span class="proj-link off">Repositório privado</span>
-          </div>
-        </article>
-
-        <article class="proj">
-          <div class="proj-head">
-            <h3>JARVIS</h3>
-            <span class="chip build">em construção</span>
-          </div>
-          <p class="proj-desc">Workspace de orquestração de agente: memória de projeto, integração MCP com filesystem, GitHub, e-mail e calendário, e planejamento estruturado de tarefa complexa.</p>
-          <div class="proj-foot">
-            <div class="proj-tags">
-              <span class="tag">MCP</span><span class="tag">Node.js</span><span class="tag">Automação</span>
-            </div>
-            <span class="proj-link off">Repositório privado</span>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <section id="contato">
-    <div class="wrap rise">
-      <div class="contact">
-        <h2>Vamos conversar?</h2>
-        <p>Atendo projetos freelance de automação de processos e agentes de IA para pequenas e médias empresas.</p>
-        <div class="cta-row">
-          <a href="mailto:tirodrigues@gmail.com" class="btn btn-solid">tirodrigues@gmail.com</a>
-          <a href="https://github.com/TiBelleck" target="_blank" rel="noopener" class="btn btn-line">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/tibelleck" target="_blank" rel="noopener" class="btn btn-line">LinkedIn ↗</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
+<section class="band fim" id="contato"><div class="in">
+  <h2>Vamos automatizar o seu processo?</h2>
+  <p class="sub">Descreva a tarefa em poucas linhas. Eu avalio se dá para automatizar e o que será necessário.</p>
+  <div class="row"><a class="btn go" href="mailto:tirodrigues@gmail.com?subject=Projeto%20de%20automa%C3%A7%C3%A3o">Escrever para tirodrigues@gmail.com</a><a class="btn" href="https://www.linkedin.com/in/tibelleck">LinkedIn</a><a class="btn" href="https://github.com/TiBelleck">GitHub</a></div>
+</div></section>
 </main>
+<footer><div class="in">© 2026 Tiago Rodrigues Belleck</div></footer>
 
-<footer>
-  <div class="foot-inner">
-    <span>© 2026 TiBelleck</span>
-    <span><a href="https://github.com/TiBelleck" target="_blank" rel="noopener">github.com/TiBelleck</a> · <a href="https://www.linkedin.com/in/tibelleck" target="_blank" rel="noopener">linkedin.com/in/tibelleck</a></span>
-  </div>
-</footer>
-
-<script>
-  var burger = document.getElementById('burger');
-  var links = document.getElementById('links');
-  burger.addEventListener('click', function () { links.classList.toggle('show'); });
-  links.querySelectorAll('a').forEach(function (a) {
-    a.addEventListener('click', function () { links.classList.remove('show'); });
-  });
-
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
-    document.querySelectorAll('.rise').forEach(function (el) { io.observe(el); });
-  } else {
-    document.querySelectorAll('.rise').forEach(function (el) { el.classList.add('in'); });
+<script type="module">
+import { validateCNPJ, validateTotals } from './validador/validators.mjs';
+const $ = id => document.getElementById(id);
+const real = n => 'R$ ' + n.toFixed(2).replace('.', ',');
+const numero = t => /^\s*(\d{1,3}(\.\d{3})+|\d+)(,\d{1,2})?\s*$/.test(t) ? Number(t.trim().replace(/\./g, '').replace(',', '.')) : NaN;
+const notas = [
+  { nome: 'Oficina Exemplo', num: '000.123', cnpj: '11.222.333/0001-81', total: '420,00', itens: [['Pastilha de freio', 2, 120], ['Mão de obra', 1, 180]] },
+  { nome: 'Autopeças Modelo', num: '004.518', cnpj: '12.ABC.345/01DE-35', total: '890,00', itens: [['Bateria 60 Ah', 1, 610], ['Alternador, revisão', 1, 280]] },
+  { nome: 'Guincho Teste', num: '000.077', cnpj: '11.444.777/0001-61', total: '350,00', itens: [['Remoção de veículo', 1, 260], ['Quilômetro extra', 12, 5]] },
+];
+let atual = notas[0], vez = 0;
+const espera = ms => new Promise(r => setTimeout(r, ms));
+const estado = (el, txt, cls) => { el.textContent = txt; el.classList.remove('no', 'esp'); if (cls) el.classList.add(cls); };
+function confere() {
+  const itens = atual.itens.map(i => ({ quantity: i[1], unitPrice: i[2] }));
+  const n = numero($('total').value), c = validateCNPJ($('cnpj').value), t = validateTotals(itens, n);
+  estado($('ck1'), c.valid ? 'Dígitos conferem' : 'Dígitos não conferem', c.valid ? '' : 'no');
+  estado($('ck2'), t.valid ? 'A soma dos itens confere' : Number.isNaN(n) ? 'Digite um valor, como 420,00' : 'Os itens somam ' + real(t.computedTotal), t.valid ? '' : 'no');
+  const ok = c.valid && t.valid;
+  estado($('v'), ok ? 'Aprovada para a planilha' : 'Separada para revisão', ok ? '' : 'no');
+  return ok ? 'Conferida' : c.valid ? 'Revisar total' : 'Revisar CNPJ';
+}
+function mostra(nota) {
+  atual = nota;
+  $('nome').textContent = nota.nome + ' Ltda.'; $('num').textContent = 'Nº ' + nota.num;
+  $('cnpj').value = nota.cnpj; $('total').value = nota.total;
+  $('itens').replaceChildren(...nota.itens.map(([d, q, p]) => {
+    const l = document.createElement('div'); l.className = 'item';
+    for (const x of [q > 1 ? `${d}, ${q} un.` : d, real(q * p)]) { const e = document.createElement('span'); e.textContent = x; l.append(e); }
+    return l;
+  }));
+}
+function linha(i, nota, sit) {
+  const r = $('plan').rows[i];
+  [nota ? nota.nome : '\u00a0', nota ? 'R$ ' + nota.total : '', sit || ''].forEach((x, k) => { r.cells[k].textContent = x; });
+  r.className = !nota ? '' : (sit === 'Conferida' ? 'bom' : 'ruim') + ' nova';
+  setTimeout(() => r.classList.remove('nova'), 600);
+}
+async function roda() {
+  const minha = ++vez;
+  $('v').removeAttribute('aria-live');
+  for (let i = 0; i < 3; i++) linha(i);
+  for (let i = 0; i < 3; i++) {
+    mostra(notas[i]);
+    for (const c of ['ck1', 'ck2']) estado($(c), 'Conferindo', 'esp');
+    estado($('v'), 'Lendo a nota', 'esp');
+    $('nota').classList.remove('lendo'); void $('nota').offsetWidth; $('nota').classList.add('lendo');
+    await espera(1150); if (minha !== vez) return;
+    linha(i, notas[i], confere());
+    await espera(1500); if (minha !== vez) return;
   }
+}
+function para() {
+  vez++; $('nota').classList.remove('lendo'); $('v').setAttribute('aria-live', 'polite');
+  notas.forEach((n, i) => linha(i, n, i < 2 ? 'Conferida' : 'Revisar total'));
+}
+$('cnpj').oninput = $('total').oninput = () => { para(); confere(); };
+$('cnpj').onfocus = $('total').onfocus = () => { para(); confere(); };
+$('erro').onclick = () => { para(); mostra(notas[0]); $('total').value = '480,00'; confere(); };
+$('ver').onclick = roda;
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) confere(); else roda();
 </script>
-
 </body>
 </html>
